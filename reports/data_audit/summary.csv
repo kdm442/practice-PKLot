@@ -1,0 +1,4 @@
+﻿split,free,busy,total
+train,11359,8641,20000
+valid,2111,2889,5000
+test,2154,2846,5000

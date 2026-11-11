@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "executed_code_cells": 13,
+  "saved_plots": 6,
+  "source_frames": 12416,
+  "annotations": 711856,
+  "prepared_crops": 30000,
+  "class_counts": {
+    "0": 376121,
+    "1": 335735
+  },
+  "unlabeled_frames": 274,
+  "source_errors": [],
+  "annotation_errors": [],
+  "crop_errors": [],
+  "missing_manifest_values": 0,
+  "exact_duplicate_source_files": 0,
+  "exact_duplicate_source_pixels": 0,
+  "exact_duplicate_crop_files": 0,
+  "exact_duplicate_crop_pixels": 0,
+  "source_bytes": 872140906,
+  "prepared_bytes": 126653396,
+  "dark_crops": 6,
+  "bright_crops": 180,
+  "low_contrast_crops": 1257,
+  "splits": [
+    {
+      "split": "train",
+      "free": 11359,
+      "busy": 8641,
+      "total": 20000
+    },
+    {
+      "split": "valid",
+      "free": 2111,
+      "busy": 2889,
+      "total": 5000
+    },
+    {
+      "split": "test",
+      "free": 2154,
+      "busy": 2846,
+      "total": 5000
+    }
+  ],
+  "overlaps": [
+    {
+      "dataset": "all_frames",
+      "field": "date",
+      "part_a": "train",
+      "part_b": "valid",
+      "overlap": 0
+    },
+    {
+      "dataset": "all_frames",
+      "field": "date",
+      "part_a": "train",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "all_frames",
+      "field": "date",
+      "part_a": "valid",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "all_frames",
+      "field": "image_path",
+      "part_a": "train",
+      "part_b": "valid",
+      "overlap": 0
+    },
+    {
+      "dataset": "all_frames",
+      "field": "image_path",
+      "part_a": "train",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "all_frames",
+      "field": "image_path",
+      "part_a": "valid",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_crops",
+      "field": "date",
+      "part_a": "train",
+      "part_b": "valid",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_crops",
+      "field": "date",
+      "part_a": "train",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_crops",
+      "field": "date",
+      "part_a": "valid",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_crops",
+      "field": "source_image",
+      "part_a": "train",
+      "part_b": "valid",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_crops",
+      "field": "source_image",
+      "part_a": "train",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_crops",
+      "field": "source_image",
+      "part_a": "valid",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_pixels",
+      "field": "file_hash",
+      "part_a": "train",
+      "part_b": "valid",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_pixels",
+      "field": "file_hash",
+      "part_a": "train",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_pixels",
+      "field": "file_hash",
+      "part_a": "valid",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_pixels",
+      "field": "pixel_hash",
+      "part_a": "train",
+      "part_b": "valid",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_pixels",
+      "field": "pixel_hash",
+      "part_a": "train",
+      "part_b": "test",
+      "overlap": 0
+    },
+    {
+      "dataset": "selected_pixels",
+      "field": "pixel_hash",
+      "part_a": "valid",
+      "part_b": "test",
+      "overlap": 0
+    }
+  ],
+  "seeded_annotation_sampling_reproduced": true,
+  "crop_provenance_checked": 30000,
+  "byte_identical_recreated_crops": 90,
+  "seconds": 35.4,
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "Pillow": "11.3.0",
+    "matplotlib": "3.10.6",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O"
+  },
+  "limitations": "Группировка по дню и кадру; независимость по машинам и камерам не доказана."
+}
