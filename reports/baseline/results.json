@@ -1,0 +1,51 @@
+{
+  "preprocessing": {
+    "mode": "L",
+    "size": [
+      32,
+      32
+    ],
+    "resize_filter": "BILINEAR",
+    "divisor": 255
+  },
+  "parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 1000,
+    "multi_class": "deprecated",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "sklearn_version": "1.7.2",
+  "train": 20000,
+  "valid": 5000,
+  "split_sha256": {
+    "train": "2c98fe1d0596e8b255b6f9377a6ca5e4cd7e7a894e6a0bf14443169f12615bfb",
+    "valid": "e96903e8039e84c01d62b5a70276e0e487397fb02c59111d758c3c75bb8b3e0c"
+  },
+  "metrics": {
+    "accuracy": 0.8516,
+    "precision": 0.9326884320838371,
+    "recall": 0.800969193492558,
+    "f1": 0.8618249534450652,
+    "confusion_matrix": [
+      [
+        1944,
+        167
+      ],
+      [
+        575,
+        2314
+      ]
+    ]
+  }
+}
