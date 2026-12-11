@@ -10,6 +10,7 @@ from torch import nn
 from sklearn.base import clone
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 
+from parking_model import network
 from baseline import MODEL, ROOT, load_split
 
 OUT = ROOT / "reports/experiments"
@@ -18,14 +19,6 @@ OUT = ROOT / "reports/experiments"
 def normalize(x):
     low = x.min(axis=1, keepdims=True)
     return (x - low) / np.maximum(x.max(axis=1, keepdims=True) - low, 1e-6)
-
-
-def network():
-    return nn.Sequential(
-        nn.Conv2d(1, 8, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-        nn.Conv2d(8, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-        nn.Flatten(), nn.Linear(16 * 8 * 8, 2),
-    )
 
 
 def run():
