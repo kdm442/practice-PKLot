@@ -15,18 +15,20 @@ def main():
     out = args.output if args.output.is_absolute() else root / args.output
     if out.exists() and not args.force:
         raise FileExistsError(f"Архив уже существует: {out}. Укажите новый путь или --force.")
-    paths = [root / p for p in ("README.md", "requirements.txt", ".gitignore")]
-    for folder in ("src", "notebooks", "docs", "tests", "reports/data_audit",
-                   "reports/figures", "data/splits"):
-        paths.extend(p for p in (root / folder).rglob("*")
-                     if p.is_file() and not any(x.startswith(".") or x == "__pycache__"
-                                               for x in p.relative_to(root / folder).parts))
-    required = ("notebooks/02_data.ipynb", "src/prepare_data.py", "docs/data_split.md",
-                "reports/data_audit/audit.json", "data/splits/train.csv",
-                "data/splits/valid.csv", "data/splits/test.csv")
+    # Код и тесты следующих этапов требуют моделей, которых в комплекте 02 нет.
+    required = ("README.md", "requirements.txt", ".gitignore", "data/README.md",
+                "notebooks/02_data.ipynb", "src/prepare_data.py", "src/run_task02.py",
+                "src/package_task02.py", "docs/data_split.md", "docs/task02_report.md",
+                "docs/integration.md", "tests/test_prepare_data.py", "tests/test_integration.py",
+                "reports/data_audit/audit.json", "reports/data_audit/manifest.csv",
+                "data/splits/train.csv", "data/splits/valid.csv", "data/splits/test.csv")
+    paths = [root / rel for rel in required]
+    for pattern in ("reports/data_audit/*.csv", "reports/data_audit/*.json",
+                    "reports/data_audit/README*.txt", "reports/figures/figure_*.png"):
+        paths.extend(root.glob(pattern))
     for rel in required:
         if not (root / rel).is_file():
-            raise FileNotFoundError(f"Отсутствует {rel}; сначала выполните src/run_task02.py.")
+            raise FileNotFoundError(f"В комплекте задания 02 отсутствует {rel}.")
     audit = json.loads((root / "reports/data_audit/audit.json").read_text(encoding="utf-8"))
     if audit.get("status") != "passed":
         raise ValueError("Последний аудит не завершился успешно.")

@@ -9,7 +9,11 @@ import numpy as np
 import torch
 from PIL import Image
 from torch.nn import functional as F
-from space_detector import SpaceDetector
+
+if __package__:
+    from .space_detector import SpaceDetector
+else:
+    from space_detector import SpaceDetector
 
 ROOT = Path(__file__).resolve().parents[1]
 

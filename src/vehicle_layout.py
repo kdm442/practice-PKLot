@@ -48,13 +48,15 @@ def assign_vehicles(spaces, vehicles):
     occupied = set()
     if len(vehicles) and len(spaces):
         slots = np.asarray(spaces)
+        valid = np.flatnonzero(np.all(slots[:, 2:] > slots[:, :2], axis=1))
+        slots = slots[valid]
         centers = (slots[:, :2]+slots[:, 2:])/2
         cars = (vehicles[:, :2]+vehicles[:, 2:])/2
         delta = (centers[:,None]-cars)/(slots[:,None,2:]-slots[:,None,:2])
         distance = np.linalg.norm(delta, axis=2)
         distance[np.max(np.abs(delta), axis=2) > .58] = 100
         rows, cols = linear_sum_assignment(distance)
-        occupied.update(i for i,j in zip(rows,cols) if distance[i,j] < 1)
+        occupied.update(valid[i] for i,j in zip(rows,cols) if distance[i,j] < 1)
     return [(int(i in occupied), None) for i in range(len(spaces))]
 
 
@@ -168,11 +170,15 @@ def recover_occupied_spaces(spaces, probabilities, cars, image_size):
     slots = np.asarray(spaces)
     sizes = slots[:, 2:] - slots[:, :2]
     centers = (slots[:, :2] + slots[:, 2:]) / 2
+    recovered = []
     for car in cars:
         center = (car[:2] + car[2:]) / 2
         dimensions = car[2:] - car[:2]
         offsets = np.abs(centers - center) / np.maximum(sizes, 1)
         if np.any(np.max(offsets, axis=1) < .64):
+            continue
+        # Recovered slots can suppress duplicates, but cannot seed another row.
+        if any(np.all(np.abs(center - previous) < .64 * size) for previous, size in recovered):
             continue
         compatible = np.all((dimensions >= sizes * .32) & (dimensions <= sizes * 1.15), axis=1)
         near = compatible & (np.linalg.norm(offsets, axis=1) < 2)
@@ -180,6 +186,7 @@ def recover_occupied_spaces(spaces, probabilities, cars, image_size):
             continue
         half = np.median(sizes[near], axis=0) / 2
         box = np.rint(np.r_[np.maximum(0, center-half), np.minimum(image_size, center+half)]).astype(int)
+        recovered.append((center, 2 * half))
         spaces.append(box.tolist())
         probabilities.append(1.)
     return spaces, probabilities

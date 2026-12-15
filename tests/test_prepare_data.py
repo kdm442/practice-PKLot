@@ -78,6 +78,32 @@ class PreparationTests(unittest.TestCase):
         self.assertFalse((output / "manifest.csv").exists())
         self.assertFalse(list(output.rglob("*.jpg")))
 
+    def test_bad_boxes_are_reported_without_losing_valid_crops(self):
+        source = self.root / "data/pklot/train/_annotations.coco.json"
+        data = json.loads(source.read_text())
+        boxes = [None, [1, 2, 3], [0, 0, 0, 8], [40, 0, 2, 2], [-2, 0, 10, 10]]
+        for ann, box in zip(data["annotations"], boxes):
+            ann["bbox"] = box
+        source.write_text(json.dumps(data))
+        result = self.run_prepare("data/out")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = self.root / "data/out"
+        config = json.loads((out / "preparation_config.json").read_text())
+        self.assertEqual((config["saved"], config["skipped"], config["clipped"]), (20, 4, 1))
+        with (out / "issues.csv").open(encoding="utf-8-sig") as file:
+            reasons = [row["reason"] for row in csv.DictReader(file)]
+        self.assertCountEqual(reasons, ["invalid_bbox"] * 3 + ["bbox_outside_image"])
+
+    def test_no_annotations_fails_clearly(self):
+        for source in (self.root / "data/pklot").glob("*/_annotations.coco.json"):
+            data = json.loads(source.read_text())
+            data["annotations"] = []
+            source.write_text(json.dumps(data))
+        result = self.run_prepare("data/out")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("No valid parking space annotations", result.stderr)
+        self.assertFalse((self.root / "data/out/manifest.csv").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

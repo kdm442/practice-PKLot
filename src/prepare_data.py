@@ -90,7 +90,7 @@ def main():
             candidates[f["split"]].append(dict(
                 source_split=source_split, image_id=ann["image_id"],
                 annotation_index=i, date=f["date"], image_path=f["image_path"],
-                split=f["split"], label=LABELS[name], class_name=name, bbox=ann["bbox"]))
+                split=f["split"], label=LABELS[name], class_name=name, bbox=ann.get("bbox")))
     out.mkdir(parents=True)
     write_csv(out/"frames_by_day.csv", frames, list(frames[0]))
     config = dict(seed=args.seed, grouping="calendar_date_from_filename",
@@ -118,11 +118,14 @@ def main():
                 im = im.convert("RGB")
                 width,height = im.size
                 for r in rows:
-                    x,y,w,h = map(float,r["bbox"])
-                    if not all(map(math.isfinite,(x,y,w,h))) or w <= 0 or h <= 0:
+                    box = r["bbox"]
+                    if (not isinstance(box, list) or len(box) != 4
+                            or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in box)
+                            or box[2] <= 0 or box[3] <= 0):
                         issues.append(dict(source_image=rel,annotation_index=r["annotation_index"],
                                            split=r["split"],reason="invalid_bbox"))
                         continue
+                    x,y,w,h = box
                     original = (math.floor(x),math.floor(y),math.ceil(x+w),math.ceil(y+h))
                     left,top,right,bottom = max(0,original[0]),max(0,original[1]),min(width,original[2]),min(height,original[3])
                     if right <= left or bottom <= top:
@@ -147,8 +150,10 @@ def main():
         except (OSError,ValueError) as e:
             # При ошибке чтения останавливаемся: неполный набор не выдаём за готовый
             raise RuntimeError(f"Failed source {rel}: {e}") from e
-    write_csv(out/"manifest.csv",manifest,list(manifest[0]))
     write_csv(out/"issues.csv",issues,["source_image","annotation_index","split","reason"])
+    if not manifest:
+        raise ValueError(f"No valid parking space annotations. Check the COCO labels and {out/'issues.csv'}")
+    write_csv(out/"manifest.csv",manifest,list(manifest[0]))
     summary = []
     for s in SPLITS:
         c = collections.Counter(r["label"] for r in manifest if r["split"]==s)

@@ -10,8 +10,12 @@ from torch import nn
 from sklearn.base import clone
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 
-from parking_model import network
-from baseline import MODEL, ROOT, load_split
+if __package__:
+    from .parking_model import network
+    from .baseline import MODEL, ROOT, load_split
+else:
+    from parking_model import network
+    from baseline import MODEL, ROOT, load_split
 
 OUT = ROOT / "reports/experiments"
 

@@ -120,26 +120,28 @@ def main():
                 st.error("Не удалось обработать пример. Проверьте фото примера и файлы моделей.")
     with single:
         file = st.file_uploader("Загрузите фото парковки, до 10 МБ", type=["jpg", "jpeg", "png"], on_change=clear_result)
-        process = st.button("Обработать фото", disabled=file is None, type="primary")
+        image = None
         if file is not None:
             try:
                 image = read_upload(file)
             except ValueError as exc:
                 st.error(str(exc))
-                return
             except (OSError, SyntaxError, Image.DecompressionBombError):
                 st.error("Не удалось прочитать изображение. Выберите исправный JPEG или PNG.")
+        process = st.button("Обработать фото", disabled=image is None, type="primary")
+        if image is None:
+            return
+        if process:
+            clear_result()
+            try:
+                with st.spinner("Ищем парковочные места и машины…"):
+                    st.session_state.photo_result = analyze_parking(image)
+            except (OSError, ValueError, KeyError, RuntimeError) as exc:
+                st.error(f"Ошибка загрузки или выполнения модели: {exc}")
                 return
-            if process:
-                try:
-                    with st.spinner("Ищем парковочные места и машины…"):
-                        st.session_state.photo_result = analyze_parking(image)
-                except (OSError, RuntimeError) as exc:
-                    st.error(f"Ошибка загрузки или выполнения модели: {exc}")
-                    return
-            if "photo_result" in st.session_state:
-                display_analysis(image, st.session_state.photo_result)
-                return
+        if "photo_result" in st.session_state:
+            display_analysis(image, st.session_state.photo_result)
+        else:
             st.image(image, caption="Загруженная парковка")
 
 

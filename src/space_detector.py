@@ -66,4 +66,6 @@ def find_spaces(model, image):
     ranking = scores[candidates] + .015 * support[candidates].clamp(max=4)
     selected = candidates[nms(boxes[candidates], ranking, .33)]
     selected = sorted(selected.tolist(), key=lambda i:(round(float(boxes[i,1])/8),float(boxes[i,0])))
-    return boxes[selected].round().int().tolist(), occupied[selected].tolist()
+    rounded = boxes[selected].round().int()
+    valid = (rounded[:, 2:] > rounded[:, :2]).all(dim=1)
+    return rounded[valid].tolist(), occupied[selected][valid].tolist()
