@@ -8,27 +8,11 @@
 
 [Итоговый отчёт](output/pdf/parking_report.pdf) · [Результаты проверки](#итоговая-проверка) · [Пять шагов демонстрации](#демонстрация) · [Полный текст практики](Шаблон.txt)
 
-### Скачать проект и данные
+## Скачать проект
 
-В [выпуске v1.0.0](https://github.com/kdm442/practice-PKLot/releases/tag/v1.0.0) три отдельных архива. Для запуска приложения достаточно первого.
+[Скачать ZIP с GitHub](https://github.com/kdm442/practice-PKLot/archive/refs/heads/main.zip) или клонировать репозиторий командой `git clone https://github.com/kdm442/practice-PKLot.git`. В комплект входят код, обученные модели, примеры фотографий, тесты, ноутбуки, отчёты и пять снимков экрана.
 
-| Архив | Что внутри |
-|---|---|
-| [practice-06.zip](https://github.com/kdm442/practice-PKLot/releases/download/v1.0.0/practice-06.zip) | Код, веса моделей, примеры, тесты, ноутбуки, отчёты и снимки экрана |
-| [pklot-v2-coco.zip](https://github.com/kdm442/practice-PKLot/releases/download/v1.0.0/pklot-v2-coco.zip) | Все 12 416 кадров экспорта PKLot v2, разметка COCO и описания источника |
-| [pklot-prepared.zip](https://github.com/kdm442/practice-PKLot/releases/download/v1.0.0/pklot-prepared.zip) | 30 000 фрагментов парковочных мест, манифест и параметры подготовки |
-
-Для воспроизведения экспериментов скачайте все три архива и [файл контрольных сумм](https://github.com/kdm442/practice-PKLot/releases/download/v1.0.0/SHA256SUMS.txt) в одну папку. Выполните в ней следующие команды на macOS или Linux.
-
-```sh
-shasum -a 256 -c SHA256SUMS.txt
-unzip practice-06.zip
-unzip pklot-v2-coco.zip -d practice
-unzip pklot-prepared.zip -d practice
-cd practice
-```
-
-Если репозиторий уже клонирован, распакуйте два архива с данными прямо в папку с `app.py`. Появятся каталоги `data/pklot/` и `data/prepared/`. [Источник PKLot, лицензия и разбиение выборки](data/README.md).
+Полный датасет нужен для повторного обучения и расчёта метрик. [Источник PKLot и инструкция по подготовке данных](data/README.md).
 
 ## Как развивался проект
 
@@ -117,8 +101,8 @@ practice/
 │   ├── task02_report.md         # отчёт второго этапа
 │   └── integration.md           # изменения структуры и проверки
 ├── data/
-│   ├── pklot/                  # исходные JPEG + COCO из pklot-v2-coco.zip
-│   ├── prepared/               # фрагменты из pklot-prepared.zip
+│   ├── pklot/                  # исходные JPEG + COCO, загружаются отдельно
+│   ├── prepared/               # фрагменты, создаются скриптом prepare_data.py
 │   └── splits/                 # train.csv, valid.csv, test.csv
 ├── reports/
 │   ├── data_audit/             # JSON/CSV проверок и манифест
@@ -186,7 +170,7 @@ practice/
 
 ### Запуск приложения
 
-После распаковки перейдите в каталог `practice`, содержащий `app.py`. Для установки зависимостей нужен интернет. На macOS и Linux с Python 3.13 выполните команды ниже. Если окружение уже подготовлено, достаточно активировать его и запустить Streamlit.
+Перейдите в папку с `app.py`. После распаковки ZIP с GitHub она называется `practice-PKLot-main`, после клонирования — `practice-PKLot`. Для установки зависимостей нужен интернет. На macOS и Linux с Python 3.13 выполните команды ниже. Если окружение уже подготовлено, достаточно активировать его и запустить Streamlit.
 
 ```sh
 python3 -m venv .venv
