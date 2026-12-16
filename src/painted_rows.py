@@ -57,6 +57,11 @@ def marked_spaces(image):
     gray = np.asarray(small,dtype=float)
     horizontal = marked_rows(gray)
     vertical = [(t,l,b,r) for l,t,r,b in marked_rows(gray.T)]
+    boxes = max((horizontal, vertical), key=len)
+    # A thin strip of stripes is insufficient to model the whole parking lot.
+    # Let the learned detector examine the full frame in this case.
+    if sum((r - l) * (b - t) for l, t, r, b in boxes) < .10 * gray.size:
+        return []
     sx, sy = image.width/small.width, image.height/small.height
     return [(round(l*sx),round(t*sy),round(r*sx),round(b*sy))
-            for l,t,r,b in max((horizontal,vertical),key=len)]
+            for l,t,r,b in boxes]

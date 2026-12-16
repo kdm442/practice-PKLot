@@ -1,0 +1,4 @@
+file,image_path,empty,occupied,free_pred,occupied_pred,cars,motorcycles,buses,trucks
+example_01.jpg,data/pklot/train/2012-12-13_20_15_17_jpg.rf.06e173ad0ca4823984664d7e2b440e6d.jpg,3,25,0,28,67,5,0,4
+example_02.jpg,data/pklot/valid/2013-03-02_08_40_03_jpg.rf.c2f856271fb65aabebd592c8416c97cd.jpg,29,11,17,9,6,1,0,0
+example_03.jpg,data/pklot/train/2012-09-21_15_10_33_jpg.rf.b80330e95f9e6a29486569b613a33719.jpg,34,66,28,69,18,0,2,2

@@ -1,0 +1,17 @@
+{
+  "frames": 30,
+  "days": 15,
+  "seed": 42,
+  "threads": 4,
+  "total_mae": 9.5,
+  "occupied_mae": 7.1,
+  "free_mae": 12.266666666666667,
+  "overestimated": 13,
+  "underestimated": 15,
+  "exact": 2,
+  "localization_f1": 0.7530064754856615,
+  "mean_seconds": 3.6647866666666666,
+  "median_seconds": 3.4065000000000003,
+  "min_seconds": 3.1394,
+  "max_seconds": 4.9319
+}

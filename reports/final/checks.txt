@@ -1,0 +1,28 @@
+test_notebook_and_structure (test_integration.IntegrationTests.test_notebook_and_structure) ... ok
+test_results_and_splits (test_integration.IntegrationTests.test_results_and_splits) ... ok
+test_consistent_boxes_are_averaged_and_probabilities_stay_aligned (test_layout.LayoutTests.test_consistent_boxes_are_averaged_and_probabilities_stay_aligned) ... ok
+test_empty_frame (test_layout.LayoutTests.test_empty_frame) ... ok
+test_isolated_strip_does_not_override_detection_on_the_whole_frame (test_layout.LayoutTests.test_isolated_strip_does_not_override_detection_on_the_whole_frame) ... ok
+test_multiple_peaks_in_one_view_do_not_count_as_multiple_views (test_layout.LayoutTests.test_multiple_peaks_in_one_view_do_not_count_as_multiple_views) ... ok
+test_tiny_boxes_need_support_at_the_coarsest_scale (test_layout.LayoutTests.test_tiny_boxes_need_support_at_the_coarsest_scale) ... ok
+test_cars_outside_the_parking_area_do_not_create_spaces (test_parking.ParkingTests.test_cars_outside_the_parking_area_do_not_create_spaces) ... ok
+test_degenerate_space_does_not_shift_vehicle_matches (test_parking.ParkingTests.test_degenerate_space_does_not_shift_vehicle_matches) ... ok
+test_demo_and_upload (test_parking.ParkingTests.test_demo_and_upload) ... 2026-12-16 01:52:15.046 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_model_error_visible_and_recoverable (test_parking.ParkingTests.test_model_error_visible_and_recoverable) ... 2026-12-16 01:52:22.335 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_one_vehicle_cannot_occupy_two_spaces (test_parking.ParkingTests.test_one_vehicle_cannot_occupy_two_spaces) ... ok
+test_upload_limits (test_parking.ParkingTests.test_upload_limits) ... ok
+test_bad_boxes_are_reported_without_losing_valid_crops (test_prepare_data.PreparationTests.test_bad_boxes_are_reported_without_losing_valid_crops) ... ok
+test_crops_labels_and_grouping (test_prepare_data.PreparationTests.test_crops_labels_and_grouping) ... ok
+test_existing_output_is_not_overwritten (test_prepare_data.PreparationTests.test_existing_output_is_not_overwritten) ... ok
+test_no_annotations_fails_clearly (test_prepare_data.PreparationTests.test_no_annotations_fails_clearly) ... ok
+test_split_only_does_not_create_crops (test_prepare_data.PreparationTests.test_split_only_does_not_create_crops) ... ok
+test_counts_include_missing_classes_and_ignore_other_objects (test_vehicle_types.VehicleTypeTests.test_counts_include_missing_classes_and_ignore_other_objects) ... ok
+test_empty_frame (test_vehicle_types.VehicleTypeTests.test_empty_frame) ... ok
+test_nms_preserves_winning_label_across_views (test_vehicle_types.VehicleTypeTests.test_nms_preserves_winning_label_across_views) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 8.093s
+
+OK
