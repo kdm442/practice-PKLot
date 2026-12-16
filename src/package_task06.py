@@ -11,7 +11,7 @@ REQUIRED = (
     "data/README.md", "data/splits/train.csv", "data/splits/valid.csv", "data/splits/test.csv",
     "examples/parking/parking.jpg", "examples/parking/free.jpg",
     "examples/parking/occupied.jpg", "examples/parking/spaces.json",
-    "output/pdf/parking_report.pdf",
+    "output/pdf/parking_report.pdf", "output/presentation/parking_defense.pptx",
     "reports/final/frames.csv", "reports/final/frames.json",
     "reports/experiments/test_occupancy.json", "reports/baseline/model.joblib",
     "reports/experiments/cnn.pt", "reports/experiments/spaces.pt", "reports/experiments/vehicles.pth",
